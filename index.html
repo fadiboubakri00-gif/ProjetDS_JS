@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body class="storefront-theme">
+
+    <header class="site-header">
+        <div class="header-container">
+            <div class="site-branding">
+                <a href="#" class="logo">
+                    <i class="ri-store-2-fill"></i>
+                    <span>Pet Store</span>
+                </a>
+            </div>
+
+            <div class="header-search">
+                <form class="search-form" onsubmit="event.preventDefault();">
+                    <input type="search" id="searchInput" placeholder="Rechercher des animaux...">
+                    <button type="submit"><i class="ri-search-line"></i></button>
+                </form>
+            </div>
+
+            <div class="header-actions">
+                <button id="addPetBtn" class="btn btn-primary">
+                    <i class="ri-add-circle-fill"></i> Ajouter un animal
+                </button>
+            </div>
+        </div>
+
+
+    </header>
+
+    <div class="site-content">
+        <div class="content-container layout-sidebar-left">
+
+            <aside class="sidebar-widget-area">
+                <div class="widget">
+                    <h3 class="widget-title">Filtres de recherche</h3>
+
+                    <div class="filter-group">
+                        <h4>Race</h4>
+                        <select id="filterRace" class="filter-select">
+                            <option value="">Toutes les races</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Âge (Mois)</h4>
+                        <div class="range-inputs">
+                            <input type="number" id="filterAgeMin" placeholder="Min" min="0">
+                            <span>-</span>
+                            <input type="number" id="filterAgeMax" placeholder="Max" min="0">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Prix (TND)</h4>
+                        <div class="range-inputs">
+                            <input type="number" id="filterPriceMin" placeholder="Min" min="0">
+                            <span>-</span>
+                            <input type="number" id="filterPriceMax" placeholder="Max" min="0">
+                        </div>
+                    </div>
+
+                    <button id="applyFiltersBtn" class="btn btn-secondary w-100 mt-2">Appliquer les filtres</button>
+                    <button id="resetFiltersBtn" class="btn btn-text w-100 mt-1">Réinitialiser</button>
+                </div>
+
+                <div class="widget mt-4">
+                    <h3 class="widget-title">Statistiques</h3>
+                    <p>Total en inventaire : <strong id="totalPets">0</strong></p>
+                </div>
+            </aside>
+
+            <main class="site-main">
+                <header class="woocommerce-products-header">
+                    <h1 class="woocommerce-products-header__title">Boutique</h1>
+                </header>
+
+                <div id="petsGrid" class="products-grid"></div>
+                <div id="loadingIndicator" class="loading hidden">
+                    <i class="ri-loader-4-line spin"></i> Chargement...
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+        </div>
+    </footer>
+
+    <div id="petModal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Ajouter un animal</h2>
+                <button id="closeModalBtn" class="close-btn"><i class="ri-close-line"></i></button>
+            </div>
+            <form id="petForm" class="pet-form">
+                <input type="hidden" id="petId">
+                <div class="form-group">
+                    <label for="petName">Nom de l'animal <span class="required">*</span></label>
+                    <input type="text" id="petName" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="petBreed">Race / Espèce <span class="required">*</span></label>
+                        <input type="text" id="petBreed" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="petAge">Âge (mois) <span class="required">*</span></label>
+                        <input type="number" id="petAge" required min="1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="petPrice">Prix (TND) <span class="required">*</span></label>
+                    <input type="number" id="petPrice" required min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="petImage">URL de l'image</label>
+                    <input type="url" id="petImage" placeholder="https://...">
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/models.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
